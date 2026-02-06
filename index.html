@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lambert Sagno | Analyste Quantitatif & Data Scientist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .bg-grid { background-image: radial-gradient(circle, #3b82f6 1px, transparent 1px); background-size: 30px 30px; }
+        .section-title { position: relative; display: inline-block; padding-bottom: 8px; }
+        .section-title::after { content: ''; position: absolute; left: 0; bottom: 0; width: 60px; height: 4px; background: #2563eb; border-radius: 2px; }
+    </style>
+</head>
+<body x-data="{ scrolled: false }" @scroll.window="scrolled = (window.pageYOffset > 20)" class="bg-white text-slate-900">
+
+    <header :class="scrolled ? 'bg-white/95 backdrop-blur-md shadow-md py-3' : 'bg-transparent py-5'" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 flex justify-between items-center text-slate-950">
+            <div class="flex flex-col leading-none">
+                <span :class="scrolled ? 'text-slate-900' : 'text-white'" class="text-xl font-bold tracking-tight uppercase">Lambert Sagno</span>
+                <span class="text-[10px] text-blue-600 font-bold tracking-[0.2em] mt-1 uppercase">Data Science & Quant</span>
+            </div>
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#accueil" :class="scrolled ? 'text-slate-600 hover:text-blue-600' : 'text-slate-300 hover:text-white'" class="text-xs font-bold uppercase tracking-widest transition-colors">Accueil</a>
+                <a href="#about" :class="scrolled ? 'text-slate-600 hover:text-blue-600' : 'text-slate-300 hover:text-white'" class="text-xs font-bold uppercase tracking-widest transition-colors">À propos</a>
+                <a href="#experience" :class="scrolled ? 'text-slate-600 hover:text-blue-600' : 'text-slate-300 hover:text-white'" class="text-xs font-bold uppercase tracking-widest transition-colors">Parcours</a>
+                <a href="#projet" :class="scrolled ? 'text-slate-600 hover:text-blue-600' : 'text-slate-300 hover:text-white'" class="text-xs font-bold uppercase tracking-widest transition-colors">Projets</a>
+                <div class="flex items-center space-x-4 border-l pl-6 border-slate-700/30">
+                    <a href="https://github.com/lambertsagno59-alt" target="_blank" :class="scrolled ? 'text-slate-900 hover:text-blue-600' : 'text-white hover:text-blue-400'"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+                    <a href="https://www.linkedin.com/in/lambert-sagno-19ab10224/" target="_blank" :class="scrolled ? 'text-slate-900 hover:text-blue-600' : 'text-white hover:text-blue-400'"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="accueil" class="relative min-h-screen flex items-center pt-24 pb-12 bg-slate-950 text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-grid"></div>
+        <div class="container mx-auto px-6 relative z-10 flex flex-col md:flex-row items-center justify-between gap-12 text-white">
+            <div class="flex-1 text-center md:text-left order-2 md:order-1 text-white">
+                <div class="inline-block px-4 py-1.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400 text-[10px] font-bold mb-8 tracking-[0.2em] uppercase">Économiste Statisticien | Risque & Data Science</div>
+                <h1 class="text-6xl md:text-8xl font-black mb-6 leading-[0.9] tracking-tighter text-white">LAMBERT <span class="text-blue-500">SAGNO</span></h1>
+                <p class="text-xl text-slate-400 font-light mb-10 max-w-2xl leading-relaxed text-white">Spécialiste en analyse quantitative et modélisation de données appliquées à la finance et à l’économie.</p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="mailto:lambertsagno59@gmail.com" class="px-8 py-4 bg-blue-600 rounded-2xl font-bold hover:bg-blue-700 transition-all shadow-xl shadow-blue-900/40">Me contacter</a>
+                    <a href="#about" class="px-8 py-4 border border-slate-700 rounded-2xl font-bold hover:bg-slate-800 transition-all">En savoir plus</a>
+                </div>
+            </div>
+            <div class="relative order-1 md:order-2">
+                <div class="relative w-64 h-64 md:w-[420px] md:h-[500px] overflow-hidden rounded-[2rem] border border-slate-800 shadow-2xl">
+                    <img src="DAMAS.png" alt="Lambert Sagno" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-white text-slate-950">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <h2 class="text-3xl font-bold mb-10 section-title uppercase tracking-widest text-slate-950">À propos</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-start text-slate-950">
+                <div class="md:col-span-2 text-slate-600 leading-relaxed space-y-6 text-lg text-slate-950">
+                    <p class="text-slate-950">
+<span class="font-bold text-slate-900">Économiste Statisticien de formation</span>, j'évolue à l'intersection de l'analyse quantitative et des dynamiques financières. Mon profil repose sur une double compétence en finance et en économie appliquée, me permettant de conjuguer la <span class="font-bold">rigueur de la modélisation statistique</span> avec une compréhension approfondie des enjeux du système financier.
+</p>
+
+<p class="text-slate-950 mt-4">
+Je maîtrise l'ensemble de la chaîne de traitement de la donnée, de l'extraction à la modélisation, avec un objectif central : <span class="text-blue-600 font-bold">donner du sens aux chiffres</span> pour éclairer les décisions stratégiques. Mon expertise me permet d'intervenir sur des problématiques variées (<span class="font-semibold text-slate-900">risques de crédit, réglementation bancaire, analyse de conjoncture, modélisation économétrique ou études d'impact</span>), en garantissant toujours la robustesse théorique et la fiabilité des modèles produits.
+</p>
+
+<p class="text-slate-950 mt-4 italic">
+Ma démarche scientifique allie curiosité intellectuelle et pragmatisme, afin de traduire des dynamiques complexes en leviers de réflexion et d'action.
+                    </p>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 text-slate-950">
+                    <h4 class="text-xs font-black uppercase tracking-widest text-blue-600 mb-6 text-slate-950">Expertises clés</h4>
+                    <div class="space-y-4 text-slate-950">
+                        <div class="text-slate-950">
+                            <p class="text-[10px] font-black text-slate-400 uppercase mb-2 text-slate-950">Data Science</p>
+                            <div class="flex flex-wrap gap-2 text-slate-950">
+                                <span class="px-2 py-1 bg-white border rounded text-xs font-bold text-slate-950">Économétrie</span>
+                                <span class="px-2 py-1 bg-white border rounded text-xs font-bold text-slate-950">Statistiques</span>
+                                <span class="px-2 py-1 bg-white border rounded text-xs font-bold text-slate-950">Machine Learning</span>
+                            </div>
+                        </div>
+                        <div class="text-slate-950">
+                            <p class="text-[10px] font-black text-slate-400 uppercase mb-2 text-slate-950">Stack Technique</p>
+                            <div class="flex flex-wrap gap-2 text-slate-950">
+                                <span class="px-2 py-1 bg-white border rounded text-xs font-bold text-slate-950">Python</span>
+                                <span class="px-2 py-1 bg-white border rounded text-xs font-bold text-slate-950">SAS</span>
+                                <span class="px-2 py-1 bg-white border rounded text-xs font-bold text-slate-950">SQL</span>
+                                <span class="px-2 py-1 bg-white border rounded text-xs font-bold text-slate-950">VBA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="projet" class="py-24 bg-white text-slate-950">
+        <div class="container mx-auto px-6 max-w-6xl text-slate-950">
+            <h2 class="text-3xl font-bold mb-16 section-title uppercase tracking-widest text-slate-950">Travaux & Projets</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-slate-950">
+                <div class="group p-8 bg-slate-50 rounded-[2rem] border border-slate-100 hover:border-blue-500 hover:bg-white hover:shadow-2xl transition-all duration-300 flex flex-col justify-between text-slate-950">
+                    <div class="text-slate-950">
+                        <h3 class="text-xl font-bold mb-6 group-hover:text-blue-600 text-slate-950">Approche forward-looking de la LGD (IFRS 9)</h3>
+                        <div class="flex flex-wrap gap-2 mb-8 text-slate-950">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-[10px] font-bold uppercase rounded-md tracking-widest text-slate-950">SAS</span>
+                        </div>
+                    </div>
+                    <a href="#" class="inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800 text-slate-950">Consulter le projet →</a>
+                </div>
+                <div class="group p-8 bg-slate-50 rounded-[2rem] border border-slate-100 hover:border-blue-500 hover:bg-white hover:shadow-2xl transition-all duration-300 flex flex-col justify-between text-slate-950">
+                    <div class="text-slate-950">
+                        <h3 class="text-xl font-bold mb-6 group-hover:text-blue-600 text-slate-950">Dashboard d'analyse et suivi des ventes</h3>
+                        <div class="flex flex-wrap gap-2 mb-8 text-slate-950">
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-700 text-[10px] font-bold uppercase rounded-md tracking-widest text-slate-950">Power BI</span>
+                        </div>
+                    </div>
+                    <a href="https://github.com/lambertsagno59-alt/Dashboard-d-analyse-et-suivi-des-ventes" class="inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800 text-slate-950">Consulter le projet →</a>
+                </div>
+                <div class="group p-8 bg-slate-50 rounded-[2rem] border border-slate-100 hover:border-blue-500 hover:bg-white hover:shadow-2xl transition-all duration-300 flex flex-col justify-between text-slate-950">
+                    <div class="text-slate-950">
+                        <h3 class="text-xl font-bold mb-6 group-hover:text-blue-600 text-slate-950">Plateforme VBA d'évaluation LGD & Stress Tests</h3>
+                        <div class="flex flex-wrap gap-2 mb-8 text-slate-950">
+                            <span class="px-3 py-1 bg-green-100 text-green-700 text-[10px] font-bold uppercase rounded-md tracking-widest text-slate-950">VBA</span>
+                        </div>
+                    </div>
+                    <a href="https://github.com/lambertsagno59-alt/Plateforme-VBA-d-valuation-LGD-Stress-Tests" class="inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800 text-slate-950">Consulter le projet →</a>
+                </div>
+                <div class="group p-8 bg-slate-50 rounded-[2rem] border border-slate-100 hover:border-blue-500 hover:bg-white hover:shadow-2xl transition-all duration-300 flex flex-col justify-between text-slate-950">
+                    <div class="text-slate-950">
+                        <h3 class="text-xl font-bold mb-6 group-hover:text-blue-600 text-slate-950">Stabilité bancaire & financière</h3>
+                        <div class="flex flex-wrap gap-2 mb-8 text-slate-950">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-[10px] font-bold uppercase rounded-md tracking-widest text-slate-950">Python / ACP</span>
+                        </div>
+                    </div>
+                    <a href="https://zenodo.org/records/13936636" target="_blank" class="inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800 text-slate-950">Consulter sur Zenodo →</a>
+                </div>
+                <div class="group p-8 bg-slate-50 rounded-[2rem] border border-slate-100 hover:border-blue-500 hover:bg-white hover:shadow-2xl transition-all duration-300 flex flex-col justify-between text-slate-950">
+                    <div class="text-slate-950">
+                        <h3 class="text-xl font-bold mb-6 group-hover:text-blue-600 text-slate-950">Relation Épargne & Investissement</h3>
+                        <div class="flex flex-wrap gap-2 mb-8 text-slate-950">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-[10px] font-bold uppercase rounded-md tracking-widest text-slate-950">R</span>
+                        </div>
+                    </div>
+                    <a href="https://github.com/lambertsagno59-alt/epargne-investissement-france" class="inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800 text-slate-950">Consulter le projet →</a>
+                </div>
+                <div class="group p-8 bg-slate-50 rounded-[2rem] border border-slate-100 hover:border-blue-500 hover:bg-white hover:shadow-2xl transition-all duration-300 flex flex-col justify-between text-slate-950">
+                    <div class="text-slate-950">
+                        <span class="bg-blue-600 text-white px-2 py-1 rounded text-[10px] font-bold uppercase mb-4 inline-block text-white">Publication Scientifique</span>
+                        <h3 class="text-xl font-bold mb-6 group-hover:text-blue-600 italic text-slate-950">"Dette publique : l'ombre qui plane sur nos économies"</h3>
+                        <div class="flex flex-wrap gap-2 mb-8 text-slate-950">
+                            <span class="px-3 py-1 bg-slate-200 text-slate-700 text-[10px] font-bold uppercase rounded-md tracking-widest text-slate-950">Économie / Recherche</span>
+                        </div>
+                    </div>
+                    <a href="https://zenodo.org/records/17712461" target="_blank" class="inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800 text-slate-950">Consulter sur Zenodo →</a>
+
+   
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<section id="experience" class="py-24 bg-slate-50 text-slate-950">
+        <div class="container mx-auto px-6 max-w-4xl text-slate-950">
+            <h2 class="text-3xl font-bold mb-12 section-title uppercase tracking-widest text-slate-950">Expériences Professionnelles</h2>
+            <div class="space-y-6 text-slate-950">
+                <div class="flex flex-col md:flex-row md:items-center justify-between p-8 bg-white rounded-3xl border border-slate-200 hover:shadow-xl transition-all duration-300 text-slate-950">
+                    <div class="text-slate-950">
+                        <h3 class="text-xl font-bold text-slate-950">Chargé d'études statistiques et actuarielles</h3>
+                        <p class="text-blue-600 font-semibold text-lg text-slate-950">Milleis Banque · Paris</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 text-slate-500 font-bold text-sm bg-slate-100 px-6 py-2 rounded-full tracking-tighter text-slate-950">
+                        Janv 2025 — Juil 2025
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between p-8 bg-white rounded-3xl border border-slate-200 hover:shadow-xl transition-all duration-300 text-slate-950">
+                    <div class="text-slate-950">
+                        <h3 class="text-xl font-bold text-slate-950">Chargé d’études économiques et statistiques</h3>
+                        <p class="text-blue-600 font-semibold text-lg text-slate-950">CDG Capital · Rabat</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 text-slate-500 font-bold text-sm bg-slate-100 px-6 py-2 rounded-full tracking-tighter text-slate-950">
+                        Mars 2024 — Juil 2024
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="formation" class="py-24 bg-white border-t border-slate-100 text-slate-950">
+        <div class="container mx-auto px-6 max-w-6xl text-slate-950">
+            <div class="flex flex-col lg:flex-row gap-16 items-center text-slate-950">
+                <div class="w-full lg:w-1/3 text-slate-950">
+                    <div class="relative group text-slate-950">
+                        <img src="TOGE.png" alt="Lambert Sagno - Graduation" class="rounded-[2.5rem] shadow-2xl grayscale hover:grayscale-0 transition-all duration-700 border-8 border-white">
+                        <div class="absolute -bottom-6 -right-6 bg-blue-600 text-white px-6 py-4 rounded-2xl shadow-2xl hidden md:block text-white">
+                            <span class="text-xs font-black uppercase tracking-widest text-white">Diplômé 2025</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full lg:w-2/3 text-slate-950">
+                    <h2 class="text-3xl font-bold mb-12 section-title uppercase tracking-widest text-slate-900 text-slate-950">Formation</h2>
+                    <div class="space-y-10 text-slate-950">
+                        <div class="flex gap-6 text-slate-950">
+                            <div class="text-blue-600 text-4xl font-black opacity-10 text-slate-950">01</div>
+                            <div class="text-slate-950">
+                                <p class="font-bold text-slate-900 text-xl text-slate-950">Master Économie appliquée</p>
+                                <a href="http://master.eipmc.free.fr/" target="_blank" class="text-blue-600 hover:underline text-slate-950">Université Paris-Nanterre (EIPMC)</a>
+                                <p class="text-xs text-slate-500 mt-2 font-bold uppercase tracking-widest text-slate-950">2024 - 2025</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 text-slate-950">
+                            <div class="text-blue-600 text-4xl font-black opacity-10 text-slate-950">02</div>
+                            <div class="text-slate-950">
+                                <p class="font-bold text-slate-900 text-xl text-slate-950">Master Monnaie, Finance, Banque</p>
+                                <a href="https://fsjes-agdal.um5.ac.ma/" target="_blank" class="text-blue-600 hover:underline text-slate-950">Université Mohammed V de Rabat</a>
+                                <p class="text-xs text-slate-500 mt-2 font-bold uppercase tracking-widest text-slate-950">2022 - 2024</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 text-slate-950">
+                            <div class="text-blue-600 text-4xl font-black opacity-10 text-slate-950">03</div>
+                            <div class="text-slate-950">
+                                <p class="font-bold text-slate-900 text-xl text-slate-950">Licence Économie et Gestion</p>
+                                <a href="https://fsjes.usmba.ac.ma/" target="_blank" class="text-blue-600 hover:underline text-slate-950">Université Sidi Mohammed Ben Abdellah de Fès</a>
+                                <p class="text-xs text-slate-500 mt-2 font-bold uppercase tracking-widest text-slate-900">2019 - 2022</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications" class="py-24 bg-slate-950 text-white">
+        <div class="container mx-auto px-6 max-w-5xl text-white">
+            <h2 class="text-3xl font-bold mb-16 text-center uppercase tracking-widest text-white">Certifications & Badges</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-white">
+                <div class="space-y-6 text-white">
+                    <h4 class="text-xs font-black uppercase tracking-widest text-blue-500 text-white">Expertise Dataiku</h4>
+                    <div class="grid grid-cols-1 gap-4 text-white">
+                        <a href="https://verify.skilljar.com/c/knnvb93qowwb" target="_blank" class="p-4 bg-white/5 border border-white/10 rounded-2xl hover:bg-blue-600 transition-all flex justify-between items-center group text-white">
+                            <span class="text-sm font-semibold text-white">Core Designer</span>
+                            <span class="text-[10px] font-bold uppercase text-white opacity-50 group-hover:opacity-100 text-white">Vérifier →</span>
+                        </a>
+                        <a href="https://verify.skilljar.com/c/i2z95co6mngf" target="_blank" class="p-4 bg-white/5 border border-white/10 rounded-2xl hover:bg-blue-600 transition-all flex justify-between items-center group text-white">
+                            <span class="text-sm font-semibold text-white">ML Practitioner</span>
+                            <span class="text-[10px] font-bold uppercase text-white opacity-50 group-hover:opacity-100 text-white">Vérifier →</span>
+                        </a>
+                        <a href="https://verify.skilljar.com/c/z4dp5h38xt8j" target="_blank" class="p-4 bg-white/5 border border-white/10 rounded-2xl hover:bg-blue-600 transition-all flex justify-between items-center group text-white">
+                            <span class="text-sm font-semibold text-white">Advanced Designer</span>
+                            <span class="text-[10px] font-bold uppercase text-white opacity-50 group-hover:opacity-100 text-white">Vérifier →</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="space-y-6 text-white">
+                    <h4 class="text-xs font-black uppercase tracking-widest text-blue-500 text-white">Certificats Professionnels</h4>
+                    <div class="grid grid-cols-1 gap-4 text-white">
+                        <a href="https://www.credly.com/users/lambert-sagno/badges" target="_blank" class="p-4 bg-white/5 border border-white/10 rounded-2xl hover:bg-blue-600 transition-all flex justify-between items-center group text-white">
+                            <span class="text-sm font-semibold text-white">Certificats SAS</span>
+                            <span class="text-[10px] font-bold uppercase text-white opacity-50 group-hover:opacity-100 text-white">Credly →</span>
+                        </a>
+                        <div class="p-4 bg-white/5 border border-white/10 rounded-2xl flex justify-between items-center opacity-40 text-white">
+                            <span class="text-sm font-semibold text-white text-white">Bloomberg Market Concepts</span>
+                            <span class="text-[10px] font-bold uppercase text-white text-white">En cours</span>
+                        </div>
+                        <a href="https://drive.google.com/file/d/1h9scKo3XjMpMYt0Ye96nFZQftYqufWNS/view?usp=sharing" target="_blank" class="p-4 bg-blue-600 rounded-2xl hover:bg-blue-700 transition-all flex justify-between items-center group text-white">
+                            <span class="text-sm font-bold uppercase tracking-tight text-white">Autres Certifications</span>
+                            <span class="text-[10px] bg-blue-500 px-2 py-1 rounded text-white">Drive →</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-16 bg-slate-950 text-white text-center border-t border-white/5 text-white">
+        <div class="container mx-auto px-6 text-white">
+            <h2 class="text-2xl font-bold mb-8 text-white">Contact professionnel</h2>
+            <div class="flex flex-wrap justify-center gap-8 mb-12 text-white">
+                <a href="mailto:lambertsagno59@gmail.com" class="text-slate-400 hover:text-white transition-colors text-white">lambertsagno59@gmail.com</a>
+                <span class="text-slate-800 text-white">|</span>
+                <span class="text-slate-400 text-white">07 59 58 84 16</span>
+            </div>
+            <p class="text-slate-600 text-[10px] italic tracking-[0.3em] uppercase text-white">© 2025 Lambert Sagno • Analyste Quantitatif</p>
+        </div>
+    </footer>
+
+</body>
+</html>
